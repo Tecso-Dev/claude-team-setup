@@ -1,0 +1,124 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CV",
+  "description": "Single source of truth for a person's CV. Web page and PDF are both rendered from this.",
+  "type": "object",
+  "required": ["basics", "skills", "experience"],
+  "properties": {
+    "basics": {
+      "type": "object",
+      "required": ["name", "title"],
+      "properties": {
+        "name": { "type": "string" },
+        "title": { "type": "string", "description": "Headline role, e.g. 'Full-Stack Developer & Technical Leader'" },
+        "summary": { "type": "string", "description": "2-4 sentence professional summary" },
+        "location": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "website": { "type": "string" },
+        "birthYear": { "type": "integer" },
+        "profiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["network", "url"],
+            "properties": {
+              "network": { "type": "string", "description": "e.g. GitHub, LinkedIn, X" },
+              "username": { "type": "string" },
+              "url": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "highlights": {
+      "type": "array",
+      "description": "Self-reported headline achievements/metrics. Flagged as claims, not fabricated into experience bullets.",
+      "items": { "type": "string" }
+    },
+    "experience": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["role", "company"],
+        "properties": {
+          "role": { "type": "string" },
+          "company": { "type": "string" },
+          "location": { "type": "string" },
+          "start": { "type": "string", "description": "YYYY or YYYY-MM, or 'TODO'" },
+          "end": { "type": "string", "description": "YYYY, YYYY-MM, 'Present', or 'TODO'" },
+          "summary": { "type": "string" },
+          "bullets": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "tech": { "type": "array", "items": { "type": "string" } },
+          "url": { "type": "string" },
+          "highlight": { "type": "boolean", "description": "Feature this project prominently" }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["category", "items"],
+        "properties": {
+          "category": { "type": "string", "description": "e.g. Frontend, Backend, DevOps" },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name"],
+              "properties": {
+                "name": { "type": "string" },
+                "level": { "type": "integer", "minimum": 1, "maximum": 5, "description": "Optional proficiency 1-5" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "degree": { "type": "string" },
+          "institution": { "type": "string" },
+          "start": { "type": "string" },
+          "end": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["language"],
+        "properties": {
+          "language": { "type": "string" },
+          "fluency": { "type": "string", "description": "e.g. Native, Fluent, Professional, Basic" }
+        }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "description": "Optional visual tokens for the web CV",
+      "properties": {
+        "accent": { "type": "string", "description": "CSS color, e.g. #8E2DE2" },
+        "accent2": { "type": "string" },
+        "mode": { "type": "string", "enum": ["dark", "light"] }
+      }
+    }
+  }
+}

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CV</title>
+<!--
+  cv-builder web template — self-contained, no build step.
+  1. Replace the CV_DATA object below with a person's data (must match assets/cv.schema.json).
+  2. Open in a browser. Cmd/Ctrl+P → Save as PDF for the matching document (print CSS handles the rest).
+  Seeded with Sobhan Azimzadeh's data as a working example.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #8E2DE2;
+    --accent2: #48CAE4;
+    --bg: #0b0b12;
+    --bg-card: #14141f;
+    --bg-card-2: #191926;
+    --text: #ece9f5;
+    --text-dim: #9a95b0;
+    --border: #262636;
+    --radius: 16px;
+    --font: 'Inter', 'Vazirmatn', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    padding: 96px 0 56px;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: -40% -20% auto -20%; height: 480px;
+    background: radial-gradient(60% 60% at 30% 20%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%),
+                radial-gradient(50% 50% at 80% 10%, color-mix(in srgb, var(--accent2) 35%, transparent), transparent 70%);
+    filter: blur(20px); z-index: 0; pointer-events: none;
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .eyebrow {
+    display: inline-block; font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent2); font-weight: 600; margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(38px, 7vw, 66px); font-weight: 800; letter-spacing: -.02em; line-height: 1.02;
+    background: linear-gradient(90deg, var(--text) 0%, var(--accent2) 60%, var(--accent) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .title { font-size: clamp(17px, 2.6vw, 22px); color: var(--text-dim); font-weight: 500; margin-top: 12px; }
+  .summary { max-width: 640px; margin-top: 20px; color: var(--text); opacity: .92; }
+  .contact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px;
+    background: var(--bg-card); border: 1px solid var(--border); color: var(--text); font-size: 14px;
+    text-decoration: none; transition: border-color .2s, transform .2s;
+  }
+  .chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .chip b { color: var(--accent2); font-weight: 600; }
+
+  /* ---------- Sections ---------- */
+  section { margin-top: 56px; }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; }
+  .sec-head h2 { font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent2); font-weight: 700; }
+  .sec-head .rule { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
+
+  .card {
+    background: linear-gradient(180deg, var(--bg-card), var(--bg-card-2));
+    border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; margin-bottom: 14px;
+  }
+  .row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; }
+  .role { font-size: 18px; font-weight: 700; }
+  .company { color: var(--accent2); font-weight: 600; }
+  .dates { color: var(--text-dim); font-size: 14px; white-space: nowrap; }
+  .bullets { margin: 12px 0 0 0; padding-left: 18px; color: var(--text); opacity: .9; }
+  .bullets li { margin: 4px 0; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .proj { display: flex; flex-direction: column; height: 100%; }
+  .proj h3 { font-size: 16px; font-weight: 700; }
+  .proj p { color: var(--text-dim); font-size: 14px; margin-top: 6px; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag { font-size: 12px; padding: 3px 9px; border-radius: 6px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--text); border: 1px solid var(--border); }
+  .proj a { color: var(--accent2); font-size: 13px; text-decoration: none; margin-top: 10px; }
+  .proj a:hover { text-decoration: underline; }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .skill-cat h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-dim); margin-bottom: 10px; }
+  .skill { margin-bottom: 9px; }
+  .skill .lab { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; }
+  .bar { height: 6px; border-radius: 999px; background: var(--bg-card); overflow: hidden; }
+  .bar > span { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 1s cubic-bezier(.2,.8,.2,1); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .mini h3 { font-size: 16px; font-weight: 700; }
+  .mini p { color: var(--text-dim); font-size: 14px; }
+  .lang-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+  .lang-row span:last-child { color: var(--text-dim); }
+
+  .highlights { display: grid; gap: 8px; }
+  .highlights li { list-style: none; padding-left: 22px; position: relative; color: var(--text); opacity: .92; }
+  .highlights li::before { content: "▹"; position: absolute; left: 0; color: var(--accent2); }
+
+  footer { margin-top: 64px; text-align: center; color: var(--text-dim); font-size: 13px; }
+
+  /* ---------- Motion ---------- */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+  @media (max-width: 620px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ---------- Print / PDF ---------- */
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    :root { --bg:#fff; --bg-card:#fff; --bg-card-2:#fff; --text:#14141f; --text-dim:#555; --border:#ddd; }
+    body { background:#fff; }
+    .hero::before { display:none; }
+    h1 { -webkit-text-fill-color: #14141f; background: none; color:#14141f; }
+    .reveal { opacity:1 !important; transform:none !important; }
+    .bar > span { width: var(--pct, 0%) !important; }
+    .card, .hero { break-inside: avoid; }
+    section { margin-top: 22px; }
+    .chip { border-color:#ccc; }
+    a { color:#5a2bd0 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow reveal" id="eyebrow"></span>
+    <h1 class="reveal" id="name"></h1>
+    <div class="title reveal" id="title"></div>
+    <p class="summary reveal" id="summary"></p>
+    <div class="contact reveal" id="contact"></div>
+  </header>
+  <main id="main"></main>
+  <footer class="reveal">Generated with the cv-builder skill · single source of truth → web + PDF</footer>
+</div>
+
+<script>
+/* ===== CV DATA (replace this object; must match assets/cv.schema.json) ===== */
+const CV_DATA = {
+  "basics": {
+    "name": "Sobhan Azimzadeh",
+    "title": "Full-Stack Developer & Technical Leader",
+    "summary": "Full-stack web developer and founder of TECSO, a digital agency. I build production web apps end-to-end — Vue/Nuxt front-ends, PHP/Python back-ends — plus DevOps, network/infrastructure tooling, and security research. I care about shipping polished, measurable products.",
+    "location": "Iran",
+    "email": "you@example.com",
+    "website": "https://tecso.team",
+    "profiles": [
+      { "network": "GitHub", "username": "sobhanaz", "url": "https://github.com/sobhanaz" },
+      { "network": "LinkedIn", "username": "sobhan-azimzadeh", "url": "https://www.linkedin.com/in/sobhan-azimzadeh/" }
+    ]
+  },
+  "highlights": [
+    "Founder & Technical Leader at TECSO Digital Agency",
+    "Self-reported: 20+ projects delivered, 50k+ users, $2M+ client revenue (verify before formal use)"
+  ],
+  "experience": [
+    { "role": "Founder & Technical Leader", "company": "TECSO (Tecso Digital Agency)", "location": "Iran", "start": "TODO", "end": "Present",
+      "bullets": [
+        "Architect and ship full-stack web apps (Vue/Nuxt, PHP, Python, TypeScript).",
+        "Build internal tooling: SSL automation, network/proxy relays, admin dashboards.",
+        "TODO: add concrete client outcomes with dates and metrics." ] }
+  ],
+  "projects": [
+    { "name": "tecso-portfolio-nuxt3", "description": "Animated portfolio with motion design and a static JSON content model.", "tech": ["Nuxt 3","Vue 3","Motion"], "url": "https://github.com/sobhanaz/tecso-portfolio-nuxt3" },
+    { "name": "TeCSO QR", "description": "Responsive PWA QR-code generator with real-time preview and theming.", "tech": ["React","TypeScript","Vite","PWA"], "url": "https://github.com/sobhanaz/tecsoqr" },
+    { "name": "Advanced SEO Analyzer", "description": "Chrome extension for on-page, technical & content SEO analysis with PDF export.", "tech": ["React","Tailwind","Extension"], "url": "https://github.com/sobhanaz/Advanced-SEO-Metrics-Analyzer" },
+    { "name": "alpha-ssl", "description": "Enterprise SSL automation for Let's Encrypt with panel integration and zero-downtime deploys.", "tech": ["Bash","ACME"], "url": "https://github.com/sobhanaz/alpha-ssl-master" }
+  ],
+  "skills": [
+    { "category": "Frontend", "items": [ {"name":"Vue / Nuxt","level":5},{"name":"TypeScript","level":4},{"name":"JavaScript","level":5},{"name":"HTML/CSS/SCSS","level":5},{"name":"Tailwind","level":4},{"name":"React","level":3} ] },
+    { "category": "Backend", "items": [ {"name":"PHP","level":4},{"name":"Python","level":4},{"name":"REST APIs","level":4},{"name":"Go","level":2} ] },
+    { "category": "DevOps & Infra", "items": [ {"name":"Docker","level":3},{"name":"Linux / Shell","level":4},{"name":"CI/CD","level":3},{"name":"Networking (Xray/V2Ray)","level":4},{"name":"SSL Automation","level":4} ] }
+  ],
+  "education": [ { "degree": "TODO", "institution": "TODO", "start": "", "end": "", "note": "Add education" } ],
+  "languages": [ {"language":"Persian (Farsi)","fluency":"Native"}, {"language":"English","fluency":"Professional"} ],
+  "theme": { "accent": "#8E2DE2", "accent2": "#48CAE4" }
+};
+/* ===== end data ===== */
+
+const el = (t, c, h) => { const n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[m]));
+
+function render(cv) {
+  if (cv.theme) {
+    if (cv.theme.accent) document.documentElement.style.setProperty('--accent', cv.theme.accent);
+    if (cv.theme.accent2) document.documentElement.style.setProperty('--accent2', cv.theme.accent2);
+    if (cv.theme.mode === 'light') document.documentElement.style.setProperty('--bg', '#f6f6fb');
+  }
+  const b = cv.basics || {};
+  document.title = (b.name || 'CV') + ' — CV';
+  document.getElementById('eyebrow').textContent = b.location ? '📍 ' + b.location : 'Curriculum Vitae';
+  document.getElementById('name').textContent = b.name || '';
+  document.getElementById('title').textContent = b.title || '';
+  document.getElementById('summary').textContent = b.summary || '';
+
+  const c = document.getElementById('contact');
+  const chip = (label, val, href) => {
+    const n = el(href ? 'a' : 'span', 'chip', (label ? '<b>'+esc(label)+'</b> ' : '') + esc(val));
+    if (href) { n.href = href; n.target = '_blank'; n.rel = 'noopener'; }
+    return n;
+  };
+  if (b.email) c.appendChild(chip('', b.email, 'mailto:' + b.email));
+  if (b.phone && b.phone !== 'TODO') c.appendChild(chip('', b.phone, 'tel:' + b.phone));
+  if (b.website) c.appendChild(chip('', b.website.replace(/^https?:\/\//,''), b.website));
+  (b.profiles || []).forEach(p => c.appendChild(chip(p.network, p.username || p.url, p.url)));
+
+  const main = document.getElementById('main');
+  const section = (name, node) => {
+    const s = el('section', 'reveal');
+    const h = el('div', 'sec-head');
+    h.appendChild(el('h2', null, esc(name)));
+    h.appendChild(el('div', 'rule'));
+    s.appendChild(h); s.appendChild(node); main.appendChild(s);
+  };
+
+  if (cv.highlights && cv.highlights.length) {
+    const ul = el('ul', 'highlights card');
+    cv.highlights.forEach(x => ul.appendChild(el('li', null, esc(x))));
+    section('Highlights', ul);
+  }
+
+  if (cv.experience && cv.experience.length) {
+    const box = el('div');
+    cv.experience.forEach(e => {
+      const card = el('div', 'card reveal');
+      const row = el('div', 'row');
+      row.appendChild(el('div', null, '<span class="role">'+esc(e.role)+'</span> · <span class="company">'+esc(e.company)+'</span>'));
+      const d = [e.start, e.end].filter(x => x && x !== 'TODO').join(' — ');
+      row.appendChild(el('div', 'dates', esc(d || (e.start||'') )));
+      card.appendChild(row);
+      if (e.bullets && e.bullets.length) {
+        const ul = el('ul', 'bullets');
+        e.bullets.forEach(x => ul.appendChild(el('li', null, esc(x))));
+        card.appendChild(ul);
+      }
+      box.appendChild(card);
+    });
+    section('Experience', box);
+  }
+
+  if (cv.projects && cv.projects.length) {
+    const grid = el('div', 'grid');
+    cv.projects.forEach(p => {
+      const card = el('div', 'card proj reveal');
+      card.appendChild(el('h3', null, esc(p.name)));
+      if (p.description) card.appendChild(el('p', null, esc(p.description)));
+      if (p.tech && p.tech.length) {
+        const t = el('div', 'tags');
+        p.tech.forEach(x => t.appendChild(el('span', 'tag', esc(x))));
+        card.appendChild(t);
+      }
+      if (p.url) { const a = el('a', null, 'View →'); a.href = p.url; a.target='_blank'; a.rel='noopener'; card.appendChild(a); }
+      grid.appendChild(card);
+    });
+    section('Selected Projects', grid);
+  }
+
+  if (cv.skills && cv.skills.length) {
+    const g = el('div', 'skills-grid');
+    cv.skills.forEach(cat => {
+      const col = el('div', 'skill-cat card');
+      col.appendChild(el('h3', null, esc(cat.category)));
+      (cat.items || []).forEach(it => {
+        const s = el('div', 'skill');
+        s.appendChild(el('div', 'lab', '<span>'+esc(it.name)+'</span>'));
+        if (it.level) {
+          const bar = el('div', 'bar');
+          const span = el('span');
+          const pct = (it.level/5*100) + '%';
+          span.style.setProperty('--pct', pct);
+          span.dataset.pct = pct;
+          bar.appendChild(span); s.appendChild(bar);
+        }
+        col.appendChild(s);
+      });
+      g.appendChild(col);
+    });
+    section('Skills', g);
+  }
+
+  const eduHas = cv.education && cv.education.some(e => e.degree && e.degree !== 'TODO');
+  const langHas = cv.languages && cv.languages.length;
+  if (eduHas || langHas) {
+    const two = el('div', 'two-col');
+    const edu = el('div', 'card');
+    edu.appendChild(el('h3', 'mini', 'Education'));
+    (cv.education || []).forEach(e => {
+      edu.appendChild(el('div', 'mini', '<h3>'+esc(e.degree)+'</h3><p>'+esc([e.institution, [e.start,e.end].filter(Boolean).join('–')].filter(Boolean).join(' · '))+'</p>'));
+    });
+    const lang = el('div', 'card');
+    lang.appendChild(el('h3', 'mini', 'Languages'));
+    (cv.languages || []).forEach(l => lang.appendChild(el('div', 'lang-row', '<span>'+esc(l.language)+'</span><span>'+esc(l.fluency||'')+'</span>')));
+    two.appendChild(edu); two.appendChild(lang);
+    section('Background', two);
+  }
+
+  // Reveal-on-scroll + skill-bar fill
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.classList.add('in');
+        en.target.querySelectorAll('.bar > span').forEach(sp => sp.style.width = sp.dataset.pct || '0%');
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((n, i) => { n.style.transitionDelay = Math.min(i * 40, 240) + 'ms'; io.observe(n); });
+}
+render(CV_DATA);
+</script>
+</body>
+</html>
